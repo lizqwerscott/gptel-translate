@@ -306,6 +306,13 @@ the last marker belongs to the last detected paragraph."
            (buf-str (plist-get state :buffer))
            (pos (plist-get state :pos))
            (current-idx (plist-get state :index)))
+      (when (= current-idx -1)
+        (incf current-idx)
+        (when (< current-idx (length orig-paras))
+          (let* ((orig-para (nth current-idx orig-paras))
+                 (orig (cons orig-buffer (cdr orig-para)))
+                 (orig-text (car orig-para)))
+            (gptel-translate--insert-orig result-buf orig orig-text))))
       ;; Insert any remaining text after the last marker.
       ;; current-idx is the batch-local index of the last paragraph whose
       ;; translation was started but whose translation text hasn't been
